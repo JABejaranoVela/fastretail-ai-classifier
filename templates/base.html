@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastRetail AI Classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">FR</span>
+      <span>FastRetail AI Classifier</span>
+    </a>
+    <nav class="nav">
+      <a class="{% if request.url.path == '/' %}active{% endif %}" href="/">Subir imagen</a>
+      <a class="{% if request.url.path == '/history' %}active{% endif %}" href="/history">Historial</a>
+      <a href="/api/aws/status">Estado AWS</a>
+    </nav>
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

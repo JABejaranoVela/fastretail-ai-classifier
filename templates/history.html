@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <div class="section-heading">
+    <p class="eyebrow">Base de datos local</p>
+    <h1>Historial de analisis</h1>
+    <p class="muted">Resultados guardados en SQLite para revisar categoria, etiquetas y archivo S3.</p>
+  </div>
+</section>
+
+<section class="table-panel">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Fecha</th>
+        <th>Archivo</th>
+        <th>Categoria</th>
+        <th>Etiquetas</th>
+        <th>S3</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        <tr>
+          <td class="mono">{{ product.id }}</td>
+          <td class="date-cell">{{ product.created_at }}</td>
+          <td class="filename-cell">{{ product.original_filename }}</td>
+          <td><strong class="category small">{{ product.category }}</strong></td>
+          <td>
+            {% for label in product.labels[:5] %}
+              <span class="small-label">{{ label.name }} {{ label.confidence }}%</span>
+            {% endfor %}
+          </td>
+          <td><a class="table-link" href="{{ product.s3_url }}" target="_blank" rel="noreferrer">Ver</a></td>
+        </tr>
+      {% else %}
+        <tr>
+          <td class="empty" colspan="6">Todavia no hay productos analizados.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

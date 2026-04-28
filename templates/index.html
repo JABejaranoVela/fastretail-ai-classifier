@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel upload-panel">
+  <div class="section-heading">
+    <p class="eyebrow">Analisis de producto</p>
+    <h1>Clasificador de productos</h1>
+    <p class="muted">
+      Sube una imagen JPG, PNG o WEBP para analizarla y guardar el resultado.
+    </p>
+  </div>
+
+  {% if error %}
+    <div class="alert">
+      <strong>No se pudo analizar la imagen</strong>
+      <span>{{ error }}</span>
+    </div>
+  {% endif %}
+
+  <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+    <label class="file-drop" for="image">
+      <span class="file-title">Seleccionar imagen</span>
+      <span class="file-help">Formatos permitidos: JPG, PNG y WEBP</span>
+      <input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+    </label>
+    <button type="submit">Analizar imagen</button>
+  </form>
+</section>
+
+{% if result %}
+<section class="panel result-panel">
+  <div class="result-header">
+    <div>
+      <h2>Resultado del analisis</h2>
+      <p class="muted">{{ result.original_filename }}</p>
+    </div>
+    <strong class="category">{{ result.category }}</strong>
+  </div>
+
+  <dl class="details">
+    <div>
+      <dt>ID</dt>
+      <dd>{{ result.id }}</dd>
+    </div>
+    <div>
+      <dt>Archivo en S3</dt>
+      <dd><a href="{{ result.s3_url }}" target="_blank" rel="noreferrer">{{ result.s3_url }}</a></dd>
+    </div>
+  </dl>
+
+  <h3>Etiquetas detectadas</h3>
+  <div class="labels">
+    {% for label in result.labels %}
+      <span>{{ label.name }} <small>{{ label.confidence }}%</small></span>
+    {% else %}
+      <p class="muted">No se recibieron etiquetas para esta imagen.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
