@@ -34,6 +34,7 @@ class AwsProcessingError(RuntimeError):
 class AwsSettings:
     access_key_id: str
     secret_access_key: str
+    session_token: str | None
     region_name: str
     bucket_name: str
 
@@ -62,6 +63,7 @@ def get_aws_settings() -> AwsSettings:
     return AwsSettings(
         access_key_id=os.environ["AWS_ACCESS_KEY_ID"],
         secret_access_key=os.environ["AWS_SECRET_ACCESS_KEY"],
+        session_token=os.getenv("AWS_SESSION_TOKEN"),
         region_name=os.environ["AWS_DEFAULT_REGION"],
         bucket_name=os.environ["S3_BUCKET_NAME"],
     )
@@ -73,6 +75,7 @@ def create_s3_client() -> Any:
         "s3",
         aws_access_key_id=settings.access_key_id,
         aws_secret_access_key=settings.secret_access_key,
+        aws_session_token=settings.session_token,
         region_name=settings.region_name,
     )
 
@@ -83,6 +86,7 @@ def create_rekognition_client() -> Any:
         "rekognition",
         aws_access_key_id=settings.access_key_id,
         aws_secret_access_key=settings.secret_access_key,
+        aws_session_token=settings.session_token,
         region_name=settings.region_name,
     )
 

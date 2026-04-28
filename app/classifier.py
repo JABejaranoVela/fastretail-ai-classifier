@@ -138,6 +138,7 @@ def normalize_labels(labels: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def classify_product(labels: list[dict[str, Any]]) -> str:
     min_confidence = get_min_confidence()
     normalized_labels = normalize_labels(labels)
+    category_scores = {category: 0.0 for category in CATEGORIES if category != "Otros"}
 
     for label in normalized_labels:
         if label["confidence"] < min_confidence:
@@ -147,6 +148,10 @@ def classify_product(labels: list[dict[str, Any]]) -> str:
         for category, keywords in KEYWORDS_BY_CATEGORY.items():
             normalized_keywords = {normalize_text(keyword) for keyword in keywords}
             if any(keyword in normalized_name for keyword in normalized_keywords):
-                return category
+                category_scores[category] += label["confidence"]
 
-    return "Otros"
+    best_category = max(category_scores, key=category_scores.get)
+    if category_scores[best_category] == 0:
+        return "Otros"
+
+    return best_category

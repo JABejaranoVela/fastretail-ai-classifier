@@ -16,6 +16,16 @@ class ProductClassifierTestCase(unittest.TestCase):
         labels = [{"Name": "Sneaker", "Confidence": 94.1}]
         self.assertEqual(classify_product(labels), "Calzado")
 
+    def test_classifies_footwear_when_clothing_is_also_detected(self) -> None:
+        labels = [
+            {"Name": "Clothing", "Confidence": 100.0},
+            {"Name": "Footwear", "Confidence": 100.0},
+            {"Name": "Shoe", "Confidence": 100.0},
+            {"Name": "Sneaker", "Confidence": 100.0},
+            {"Name": "Running Shoe", "Confidence": 95.96},
+        ]
+        self.assertEqual(classify_product(labels), "Calzado")
+
     def test_classifies_bag(self) -> None:
         labels = [{"Name": "Backpack", "Confidence": 91.2}]
         self.assertEqual(classify_product(labels), "Bolso/Mochila")

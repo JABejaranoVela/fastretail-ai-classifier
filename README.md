@@ -81,11 +81,14 @@ Required values:
 ```env
 AWS_ACCESS_KEY_ID=your_access_key_id
 AWS_SECRET_ACCESS_KEY=your_secret_access_key
+AWS_SESSION_TOKEN=your_session_token_if_using_aws_academy
 AWS_DEFAULT_REGION=eu-west-1
 S3_BUCKET_NAME=your_bucket_name
 ```
 
-The AWS key should have permission to check and upload to the selected S3 bucket. Rekognition permissions will be used in the image processing phase.
+`AWS_SESSION_TOKEN` is required when using temporary credentials from AWS Academy or Learner Lab. If you are using a normal IAM access key, leave it empty or remove it.
+
+The AWS credentials should have permission to check and upload to the selected S3 bucket. Rekognition permissions are required for image label detection.
 
 ## AWS Status Check
 
